@@ -6,6 +6,7 @@ import org.officina.web.model.entity.Car;
 import org.officina.web.repository.CarRepository;
 import org.officina.web.repository.CustomerRepository;
 
+import java.sql.Timestamp;
 import java.util.List;
 
 @ApplicationScoped
@@ -17,6 +18,31 @@ public class CarService {
         this.carRepository = carRepository;
         this.customerRepository = customerRepository;
     }
+    @Transactional
+    public List<Car> getAll() {
+        return carRepository.listAll();
+    }
+
+    @Transactional
+    public Car getByPlate(String plate) {
+        return carRepository.getByPlate(plate);
+    }
+
+    @Transactional
+    public Car getByDate(Timestamp arrive, Timestamp withdraw) {
+        return carRepository.getByDate(arrive, withdraw).stream().findFirst().orElse(null);
+    }
+
+    @Transactional
+    public List<Car> getByState(String state) {
+        return carRepository.getByState(state);
+    }
+
+    @Transactional
+    public Car existsByPlate(String plate) {
+        return carRepository.existsByPlate(plate) ? carRepository.getByPlate(plate) : null;
+    }
+
     @Transactional
     public Car createCar(Car car) {
         Car carSave = null;

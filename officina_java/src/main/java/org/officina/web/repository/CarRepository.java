@@ -5,7 +5,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import org.officina.web.model.entity.Car;
 import org.officina.web.model.entity.Customer;
 
-import java.security.Timestamp;
+import java.sql.Timestamp;
 import java.util.List;
 
 @ApplicationScoped

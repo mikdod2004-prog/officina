@@ -5,13 +5,21 @@ import jakarta.transaction.Transactional;
 import org.officina.web.model.entity.Customer;
 import org.officina.web.repository.CustomerRepository;
 
+import java.util.List;
+
 @ApplicationScoped
 public class CustomerService {
     final CustomerRepository customerRepository;
 
-    public CustomerService( CustomerRepository customerRepository) {
+    public CustomerService(CustomerRepository customerRepository) {
         this.customerRepository = customerRepository;
     }
+
+    @Transactional
+    public List<Customer> getAll() {
+        return customerRepository.getAll();
+    }
+
     @Transactional
     public Customer createCustomer(Customer customer) {
         Customer customerSave = Customer.builder()
@@ -24,7 +32,7 @@ public class CustomerService {
 
     @Transactional
     public Customer ModifyCustomer(Customer customer) {
-        Customer existingCustomer = (Customer) customerRepository.getByName(customer.getFirstName(), customer.getLastName());
+        Customer existingCustomer = customerRepository.findById((long) customer.getId());
         if (existingCustomer != null) {
             existingCustomer.setFirstName(customer.getFirstName());
             existingCustomer.setLastName(customer.getLastName());
@@ -36,5 +44,10 @@ public class CustomerService {
                 .build();
         customerRepository.persist(customerSave);
         return customerSave;
+    }
+
+    @Transactional
+    public List<Customer> getByName(String firstName, String lastName) {
+        return customerRepository.getByName(firstName, lastName);
     }
 }

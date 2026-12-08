@@ -1,7 +1,11 @@
+DROP TABLE IF EXISTS car CASCADE;
+DROP TABLE IF EXISTS customer CASCADE;
+DROP TYPE IF EXISTS state CASCADE;
+
 CREATE TYPE state AS ENUM (
     'ARRIVATO',
     'ACCETTATO',
-    'IN LAVORAZIONE',
+    'IN_LAVORAZIONE',
     'PRONTO'
 );
 
@@ -15,7 +19,7 @@ CREATE TABLE car (
     id serial PRIMARY KEY,
     id_customer integer NOT NULL,
     plate text NOT NULL,
-    arrive timestamp NOT NULL DEFAULT CURRENT_DATE,
+    arrive timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
     state state NOT NULL DEFAULT 'ARRIVATO',
     start_check timestamp,
     end_check timestamp,

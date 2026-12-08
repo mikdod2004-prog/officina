@@ -12,6 +12,6 @@ public class CustomerRepository implements PanacheRepository<Customer> {
         return listAll();
     }
     public List<Customer> getByName(String firstName, String lastName) {
-        return find("firstName LastName", firstName, lastName).list();
+        return find("firstName = ?1 and lastName = ?2", firstName, lastName).list();
     }
 }

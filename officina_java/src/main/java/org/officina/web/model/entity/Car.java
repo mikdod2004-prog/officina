@@ -3,8 +3,8 @@ package org.officina.web.model.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
-
 import java.time.LocalDateTime;
+import java.sql.Timestamp;
 @Getter
 @Setter
 @Entity
@@ -19,8 +19,8 @@ public class Car {
     @Column(name = "id")
     private int id;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "customer_id")
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "id_customer")
     private Customer customer;
 
     @Column(length = 10)
