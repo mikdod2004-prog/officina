@@ -3,10 +3,12 @@ package org.officina.web.service;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import org.officina.web.model.entity.Car;
+import org.officina.web.model.entity.State;
 import org.officina.web.repository.CarRepository;
 import org.officina.web.repository.CustomerRepository;
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @ApplicationScoped
@@ -29,12 +31,12 @@ public class CarService {
     }
 
     @Transactional
-    public Car getByDate(Timestamp arrive, Timestamp withdraw) {
-        return carRepository.getByDate(arrive, withdraw).stream().findFirst().orElse(null);
+    public Car getByDate(LocalDateTime arrive) {
+        return carRepository.getByDate(arrive).stream().findFirst().orElse(null);
     }
 
     @Transactional
-    public List<Car> getByState(String state) {
+    public List<Car> getByState(State state) {
         return carRepository.getByState(state);
     }
 

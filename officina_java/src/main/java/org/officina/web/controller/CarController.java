@@ -4,9 +4,12 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.officina.web.model.entity.Car;
+import org.officina.web.model.entity.State;
 import org.officina.web.service.CarService;
 
+import java.sql.Time;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Path("/car")
@@ -56,16 +59,16 @@ public class CarController {
     }
 
     @GET
-    @Path("/date")
+    @Path("/date/{arrive}")
     @Produces(MediaType.APPLICATION_JSON)
-    public Car getCarByDate(@QueryParam("arrive") Timestamp arrive, @QueryParam("withdraw") Timestamp withdraw) {
-        return carService.getByDate(arrive, withdraw);
+    public Car getCarByDate(@PathParam("arrive") LocalDateTime arrive) {
+        return carService.getByDate(arrive);
     }
 
     @GET
-    @Path("/state")
+    @Path("/state/{state}")
     @Produces(MediaType.APPLICATION_JSON)
-    public List<Car> getCarByState(@QueryParam("state") String state) {
+    public List<Car> getCarByState(@PathParam("state") State state) {
         return carService.getByState(state);
     }
 
@@ -78,10 +81,11 @@ public class CarController {
     }
 
     @PUT
-    @Path("/update")
+    @Path("/update/{id}")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Car updateCar(Car car) {
+    public Car updateCar(@PathParam("id") int id, Car car) {
+        car.setId(id);
         return carService.updateCar(car);
     }
 }

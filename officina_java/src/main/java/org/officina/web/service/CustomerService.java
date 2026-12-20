@@ -19,6 +19,10 @@ public class CustomerService {
     public List<Customer> getAll() {
         return customerRepository.getAll();
     }
+    @Transactional
+    public Customer getById(Long id) {
+        return customerRepository.findById(id);
+    }
 
     @Transactional
     public Customer createCustomer(Customer customer) {
@@ -31,7 +35,7 @@ public class CustomerService {
     }
 
     @Transactional
-    public Customer ModifyCustomer(Customer customer) {
+    public Customer modifyCustomer(Customer customer) {
         Customer existingCustomer = customerRepository.findById((long) customer.getId());
         if (existingCustomer != null) {
             existingCustomer.setFirstName(customer.getFirstName());

@@ -18,16 +18,15 @@ public class CustomerController {
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     public List<Customer> getAllCustomers() {
-        return customerService.getByName("", "");
+        return customerService.getAll();
     }
 
     @GET
-    @Path("/search")
+    @Path("/search/{id}")
     @Produces(MediaType.APPLICATION_JSON)
-    public List<Customer> getCustomerByName(
-            @QueryParam("firstName") String firstName,
-            @QueryParam("lastName") String lastName) {
-        return customerService.getByName(firstName, lastName);
+    public Customer getCustomerById(
+            @PathParam("id") Long id) {
+        return customerService.getById(id);
     }
 
     @POST
@@ -39,10 +38,11 @@ public class CustomerController {
     }
 
     @PUT
-    @Path("/modify")
+    @Path("/modify/{id}")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
-    public Customer modifyCustomer(Customer customer) {
-        return customerService.ModifyCustomer(customer);
+    public Customer modifyCustomer(@PathParam("id") int id, Customer customer) {
+        customer.setId(id);
+        return customerService.modifyCustomer(customer);
     }
 }
