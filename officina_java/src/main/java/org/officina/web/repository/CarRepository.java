@@ -26,6 +26,8 @@ public class CarRepository implements PanacheRepository<Car> {
     }
     public boolean existsByPlate(String plate) {;
         return find("plate", plate).firstResult() != null;
-
+    }
+    public List<Car> getForCsv() {
+        return find("select c from Car c where c.withdraw is null").list();
     }
 }

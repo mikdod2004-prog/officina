@@ -2,6 +2,7 @@ package org.officina.web.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
+import jakarta.ws.rs.core.Response;
 import org.officina.web.model.entity.Car;
 import org.officina.web.model.entity.State;
 import org.officina.web.repository.CarRepository;
@@ -25,6 +26,29 @@ public class CarService {
         return carRepository.listAll();
     }
 
+    @Transactional
+    public Response getForCsv() {
+        StringBuilder csv = new StringBuilder("Customer,Plate,State,Arrive,StartCheck,endCheck\n");
+        List<Car> cars = carRepository.listAll();
+        if (cars != null) {
+            for (Car car : cars) {
+            String customerName = (car.getCustomer() != null)
+                    ? car.getCustomer().getFirstName() + " " + car.getCustomer().getLastName()
+                    : "";
+
+            csv.append(customerName).append(",")
+                    .append(car.getPlate()).append(",")
+                    .append(car.getState()).append(",")
+                    .append(car.getArrive()).append(",")
+                    .append(car.getStartCheck()).append(",")
+                    .append(car.getEndCheck()).append(",")
+                    .append(car.getWithdraw()).append("\n");
+        }
+        }
+        return Response.ok(csv.toString())
+                .header("Content-Disposition", "attachment; filename=\"cars.csv\"")
+                .build();
+    }
     @Transactional
     public Car getByPlate(String plate) {
         return carRepository.getByPlate(plate);

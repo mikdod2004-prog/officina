@@ -30,25 +30,7 @@ public class CarController {
     @Path("/csv")
     @Produces("text/csv")
     public Response getCSV() {
-        List<Car> cars = carService.getAll();
-        StringBuilder csv = new StringBuilder("Customer,Plate,State,Arrive,StartCheck,endCheck,Withdraw\n");
-
-        for (Car car : cars) {
-            String customerName = (car.getCustomer() != null)
-                    ? car.getCustomer().getFirstName() + " " + car.getCustomer().getLastName()
-                    : "";
-
-            csv.append(customerName).append(",")
-                    .append(car.getPlate()).append(",")
-                    .append(car.getState()).append(",")
-                    .append(car.getArrive()).append(",")
-                    .append(car.getStartCheck()).append(",")
-                    .append(car.getEndCheck()).append(",")
-                    .append(car.getWithdraw()).append("\n");
-        }
-        return Response.ok(csv.toString())
-                .header("Content-Disposition", "attachment; filename=\"cars.csv\"")
-                .build();
+        return carService.getForCsv();
     }
 
     @GET
